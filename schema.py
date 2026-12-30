@@ -1,0 +1,36 @@
+import datetime
+from typing import Optional
+
+from pydantic import BaseModel
+
+
+class StudentCreate(BaseModel):
+    name: str
+    age: int
+    email: str
+    roll_number: str
+
+class StudentResponse(BaseModel):
+    id: int
+    name: str
+    age: int
+    email: str
+    roll_number: str
+
+    class Config:
+        from_attributes = True
+   
+
+
+
+class StudentUpdate(BaseModel):
+    name: Optional[str] = None
+    age: Optional[int] = None
+    email: Optional[str] = None
+    roll_number: Optional[str] = None
+
+
+
+
+
+
